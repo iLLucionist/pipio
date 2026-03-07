@@ -1,4 +1,4 @@
-# 🔮 pipecraft
+# 🔮 pipio
 
 ### functional pipeline composition for data engineering in Python
 
@@ -6,7 +6,7 @@ ETL starts out simple but grows complex quickly: pagination, retries, fault
 tolerance, schema drift, delta tracking, and more. This often results in
 convoluted code with yet another flag, another parameter, another class. The
 code grows and becomes hard to reason about, hard to verify, and expensive to
-maintain. Pipecraft is built on the idea that functional programming concepts
+maintain. Pipio is built on the idea that functional programming concepts
 such as composition, immutable data structures, and higher-order functions
 give data engineers better tools to handle this complexity. Not less
 complexity, just a better structure for it.
@@ -36,7 +36,7 @@ deduplication, idempotency, dead letter queues, and observability hooks.
 different behaviour.
 - **Pythonic**: No inheritance required. No new paradigms to learn. Just
 Python functions and composition.
-- **Execution-agnostic**: Pipecraft builds the specification. Your engine runs
+- **Execution-agnostic**: Pipio builds the specification. Your engine runs
 it. Works with Spark, DuckDB, Fabric, or anything else.
 
 ---
