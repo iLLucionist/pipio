@@ -1,5 +1,7 @@
 from pipio.core import Vec, Pipeline, call, let, describe
+from pipio.core.vectorize import vectorize
 
+@vectorize
 def load_data(name: Vec[str], path: str | None = None):
     print(f"Loading {path}/{name}")
 
@@ -15,5 +17,3 @@ p:Pipeline = [
 ]
 
 describe(p)
-
-load_data(["x", "b"])

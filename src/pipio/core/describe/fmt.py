@@ -7,12 +7,15 @@ class DescribeFmt:
     explain: bool
     colon: str = ": "
     pipe: str = "| "
+    space: str = " "
+    separator: str = " "
+    prefix: str = " "
 
     def pad(self, level: int) -> str:
-        return " " * level * self.indent
+        return self.prefix * level * self.indent
 
 DEFAULT_DESCRIBE_FMT = DescribeFmt(
-    indent = 2,
+    indent = 4,
     ipad = 4,
     explain = True
 )

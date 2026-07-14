@@ -9,13 +9,14 @@ def pad(fmt:DescribeFmt, negate:bool=True) -> str:
 
 def stepi(i:int, fmt:DescribeFmt) -> str:
     w = fmt.ipad
-    return f"{i:>{w}d}"
+    p = fmt.prefix
+    return f"{i:{p}>{w}d}"
 
 def header(i:int, level:int, *args, fmt:DescribeFmt) -> str:
     return "".join((
         fmt.pad(level),
         stepi(i, fmt),
         fmt.colon,
-        *args
-    ))
+        *[str(x) + fmt.space for x in args]
+    )).rstrip()
 

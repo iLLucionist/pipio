@@ -1,4 +1,4 @@
-from pipio.core.vectorize import Vec
+from pipio.core.vectorize import Vec, vectorize
 
 from pipio.core.nodes import (
     Call,

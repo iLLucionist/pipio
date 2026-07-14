@@ -1,6 +1,6 @@
 from typing import Callable
 
-from pipio.core.nodes import Call, Let
+from pipio.core.nodes import Call, Let, Binding
 
 def call(fn: Callable, **kwargs) -> Call:
     return Call(fn=fn, kwargs=kwargs)

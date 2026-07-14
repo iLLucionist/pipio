@@ -1,4 +1,4 @@
-from typing import Union, Callable, Any
+from typing import Union, Callable, Any, List
 from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
@@ -18,7 +18,8 @@ class Let:
 type Step = Union[
     Callable,
     Call,
-    Let
+    Let,
+    List
 ]
 
 type Pipeline = list[Step]
