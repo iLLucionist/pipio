@@ -15,3 +15,5 @@ p:Pipeline = [
 ]
 
 describe(p)
+
+load_data(["x", "b"])

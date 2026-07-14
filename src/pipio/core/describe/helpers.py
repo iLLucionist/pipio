@@ -1,17 +1,4 @@
-from dataclasses import dataclass, field
-import dataclasses
-
-from typing import Callable, Any, Protocol
-from pipio.core.nodes import Pipeline
-from pipio.core.nodes import Step, Let
-
-type Describers = dict[str, Callable]
-
-
-
-DESCRIBERS = {
-    "Let": describe_let
-}
+from pipio.core.describe.fmt import DescribeFmt
 
 def kind(step:Step) -> str:
     return type(step).__name__
