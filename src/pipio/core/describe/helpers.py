@@ -1,11 +1,8 @@
 from pipio.core.describe.fmt import DescribeFmt
+from pipio.core.nodes import Step
 
 def kind(step:Step) -> str:
     return type(step).__name__
-
-def pad(fmt:DescribeFmt, negate:bool=True) -> str:
-    subtract = fmt.indent if negate else 0
-    return f"{' ' * (fmt.prefix - subtract)}"
 
 def stepi(i:int, fmt:DescribeFmt) -> str:
     w = fmt.ipad
@@ -18,5 +15,14 @@ def header(i:int, level:int, *args, fmt:DescribeFmt) -> str:
         stepi(i, fmt),
         fmt.colon,
         *[str(x) + fmt.space for x in args]
+    )).rstrip()
+
+def hanging(level:int, *args, fmt:DescribeFmt) -> str:
+    return "".join((
+        fmt.pad(level),
+        fmt.padi(),
+        fmt.hanging * fmt.prefix,
+        fmt.pipe,
+        *args
     )).rstrip()
 
