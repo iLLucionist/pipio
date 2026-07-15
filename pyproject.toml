@@ -17,5 +17,9 @@ packages = ["src/pipio"]
 line-length = 88
 target-version = "py310"
 
+[tool.pyright]
+ignore = ["**/__init__.py"]
+reportUnusedImport = "none"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
