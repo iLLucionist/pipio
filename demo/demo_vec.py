@@ -7,7 +7,8 @@ def load_data(name: Vec[str], path: str | None = None):
 
 p:Pipeline = [
     let(
-        entity_names=("msdyn_emission", "msdyn_scope")
+        entity_names="msdyn_emission",
+        jemoeder=load_data
     ),
     call(
         load_data,
