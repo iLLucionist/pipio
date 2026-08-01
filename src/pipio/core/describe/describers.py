@@ -1,12 +1,18 @@
 from typing import Callable
 
 from pipio.core.describe.fmt import DescribeFmt
-from pipio.core.nodes import Let, Call, Pipeline, Ref, Value
+from pipio.core.steps import Let, Call, Pipeline
+from pipio.core.expressions import Ref
+from pipio.core.ir import Value
 from pipio.core.describe.helpers import (
-    kind, header, hanging
+    kind, header, hanging, ref_to_path
 )
 
 type Describers = dict[str, Callable]
+
+def describe_ref(i:int, step:Ref, level:int, fmt:DescribeFmt):
+    str_ = f"to {ref_to_path(step)}"
+    print(header(i, level, kind(step).upper(), str_, fmt=fmt))
 
 def describe_let(i:int, step:Let, level:int, fmt:DescribeFmt):
     print(header(i, level, kind(step).upper(), fmt=fmt))
@@ -16,8 +22,8 @@ def describe_let(i:int, step:Let, level:int, fmt:DescribeFmt):
                 str_ = f"{binding.name} = '{fn}' (function call)"
             case Value(value=value):
                 str_ = f"{binding.name} = '{value}' (value)"
-            case Ref(name=name):
-                str_ = f"{binding.name} = '{name}' (ref)"
+            case Ref() as ref:
+                str_ = f"{binding.name} = {ref_to_path(ref)} (ref)"
 
         print(hanging(level, str_, fmt=fmt))
 
@@ -30,6 +36,7 @@ def describe_pipeline(i:int, pipeline:Pipeline, level:int, fmt:DescribeFmt):
 
 DEFAULT_DESCRIBERS:Describers = {
     "Let": describe_let,
+    "Ref": describe_ref,
     "Call": describe_call,
     "Pipeline": describe_pipeline
 }

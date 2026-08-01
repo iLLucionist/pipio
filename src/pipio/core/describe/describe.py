@@ -1,7 +1,7 @@
 from pipio.core.validate import is_pipeline
 from pipio.core.describe.describers import DEFAULT_DESCRIBERS, Describers
 from pipio.core.describe.fmt import DEFAULT_DESCRIBE_FMT, DescribeFmt
-from pipio.core.nodes import Pipeline
+from pipio.core.steps import Pipeline
 
 
 

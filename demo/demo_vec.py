@@ -1,20 +1,27 @@
-from pipio.core import Vec, Pipeline, call, let, describe
-from pipio.core.vectorize import vectorize
+from pipio.core import (
+    Vec, Pipeline, ref,
+    let, call,
+    describe
+)
 
-@vectorize
-def load_data(name: Vec[str], path: str | None = None):
-    print(f"Loading {path}/{name}")
+
+def load_config(filename:str = "config.yml"):
+    print(f"Loading config {filename}")
+    pass
+
 
 p:Pipeline = [
     let(
-        entity_names="msdyn_emission",
-        jemoeder=load_data
+        config=call(load_config, filename="the_config.yml")
     ),
-    call(
-        load_data,
-        name=("msdyn_emission", "msdyn_scope"),
-        convert_to=("df", "dict", "list")
-    ) 
+    call(load_config, filename="the_config.yml"),
 ]
 
 describe(p)
+
+# a = ref("a")
+# b = ref("b")
+# print(b.wwirstitem[a.name[5]])
+
+# condition = (ref("a") > ref("b")) > ref("b")
+# print(condition)
