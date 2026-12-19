@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any, Callable, TYPE_CHECKING, TypeAlias, TypeVar, cast
+from typing import Any, Callable, TYPE_CHECKING, TypeAlias, TypeVar
 
 from pipio.core.ir import Value
 
@@ -17,10 +17,14 @@ def _operand(value: Any) -> Expression | Value:
     return Value(value)
 
 
+# Preserve the concrete PathExpression subtype across generic operations.
+PathExpressionT = TypeVar("PathExpressionT", bound="PathExpression")
+
+
 def _append_path(
-    expression:PathExpression,
-    segment:PathSegment
-) -> PathExpression:
+    expression: PathExpressionT,
+    segment: PathSegment
+) -> PathExpressionT:
     """Extend path and return new immutable PathExpression dataclass"""
     return replace(
         expression,
@@ -99,7 +103,7 @@ class PathExpression(Expression):
 
     _path: Path = field(default=(), kw_only=True)
 
-    def __getattr__(self, name: str) -> PathExpression:
+    def __getattr__(self: PathExpressionT, name: str) -> PathExpressionT:
         # Protect private
         if name.startswith("_"):
             raise AttributeError(name)
@@ -110,7 +114,7 @@ class PathExpression(Expression):
         )
 
 
-    def __getitem__(self, key: object) -> PathExpression:
+    def __getitem__(self: PathExpressionT, key: object) -> PathExpressionT:
         return _append_path(
             self,
             Key(_operand(key)),

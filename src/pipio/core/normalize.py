@@ -1,18 +1,20 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import (
+    Mapping,
+    Sequence
+)
+
 from typing import (
     Any,
     Callable,
     Literal,
     TypeAlias,
     TypeGuard,
-    cast,
 )
 
 from pipio.core.expressions import (
     Expression,
-    Attr,
     Ref,
 )
 
@@ -24,9 +26,10 @@ from pipio.core.steps import (
     Let, BindableValue, LetBindings,
     Transform,
     State,
-    Ref,
     Log,
-    Throw
+    Throw,
+    Label,
+    Pipeline
 )
 
 
@@ -163,3 +166,11 @@ def normalize_log(
 def normalize_throw(error: ErrorInput) -> Throw:
     """Make a throw primitive IR representation."""
     return Throw(error=_error_spec(error))
+
+
+StepInput:TypeAlias = Step | Callable[..., Any]
+BlockInput: TypeAlias = StepInput | Sequence[StepInput]
+
+
+
+

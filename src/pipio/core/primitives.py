@@ -16,7 +16,6 @@ from pipio.core.normalize import (
 from pipio.core.steps import (
     Call,
     Let,
-    Ref,
     Mutate,
     State,
     Break,
@@ -36,7 +35,7 @@ def let(**kwargs: object) -> Let:
     return normalize_let(kwargs)
 
 
-def ref(name: Any) -> Ref:
+def ref(name: str) -> Ref:
     """Primitive to reference a binding"""
     return normalize_ref(name)
 

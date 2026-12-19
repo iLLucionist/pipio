@@ -27,7 +27,7 @@ CallArgument: TypeAlias = Expression | Value
 CallKwargs: TypeAlias = tuple[Binding[CallArgument], ...]
 
 
-@dataclass(frozen=True, eq=False)
+@dataclass(frozen=True, slots=True, eq=False)
 class Let(Step):
     """
     Represent the let primitive, which allows the binding of values to names.
