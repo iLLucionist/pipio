@@ -172,5 +172,38 @@ StepInput:TypeAlias = Step | Callable[..., Any]
 BlockInput: TypeAlias = StepInput | Sequence[StepInput]
 
 
+def _as_step(value: object) -> Step:                       
+    """Preserve existing steps, wrap bare callables in Call and
+    reject invalid pipeline members."""
+    if isinstance(value, Transform):
+        raise TypeError("transform(...) is a binding value, not a pipeline step; bind it with let(...)")
+    if isinstance(value, Step):                            
+        return value
+    if _is_exception_type(value):
+        raise TypeError(f"an exception class is not a step: {value!r}")
+    if callable(value):
+        return Call(fn=value)                              
+    raise TypeError(f"expected a step or callable; received {value!r}")
+
+
+def _steps(
+    value: object,
+    member: Callable[[object], Step] = _as_step
+) -> tuple[Step, ...]:
+    """Normalize (list of) steps into a tuple using provided normalizer"""
+    if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
+        return tuple(member(v) for v in value)
+    return (member(value),)
+
+
+def _pipeline(value: object) -> tuple[Step, ...]:          
+    """Return a pipeline as a tuple of normalized steps."""
+    return _steps(value, _as_step)
+
+
+def normalize_label(label: str, body: BlockInput) -> Label:   
+    """Make a label primitive IR representation."""
+    return Label(label=_name(label, position="label"), body=_pipeline(body))
+
 
 

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pipio"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "ipython>=8.39.0",
 ]
@@ -18,7 +18,7 @@ packages = ["src/pipio"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py312"
 
 [tool.pyright]
 ignore = ["**/__init__.py"]

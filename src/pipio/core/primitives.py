@@ -11,6 +11,8 @@ from pipio.core.normalize import (
     normalize_log,
     ErrorInput,
     normalize_throw,
+    BlockInput,
+    normalize_label
 )
 
 from pipio.core.steps import (
@@ -21,6 +23,7 @@ from pipio.core.steps import (
     Break,
     Log,
     Throw,
+    Label
 )
 
 from pipio.core.expressions import (
@@ -86,3 +89,7 @@ def state(initial: object = None) -> State:
 
 def throw(error: ErrorInput) -> Throw:
     return normalize_throw(error)
+
+
+def label(name: str, body: BlockInput) -> Label:            
+    return normalize_label(name, body)

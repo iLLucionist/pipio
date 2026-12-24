@@ -8,8 +8,8 @@ convoluted code with yet another flag, another parameter, another class. The
 code grows and becomes hard to reason about, hard to verify, and expensive to
 maintain. Pipio is built on the idea that functional programming concepts
 such as composition, immutable data structures, and higher-order functions
-give data engineers better tools to handle this complexity. Not less
-complexity, just a better structure for it.
+give data engineers better tools to handle this complexity. Pagination,
+retries, schema drift: written once, composed everywhere.
 
 The key features are:
 

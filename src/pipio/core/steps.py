@@ -6,7 +6,7 @@ from typing import Callable, Any, Literal, TypeAlias
 from uuid import UUID
 
 from pipio.core.expressions import Expression, Ref
-from pipio.core.ir import Value, Binding, Bindings, ErrorSpec
+from pipio.core.ir import Value, Binding, ErrorSpec
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -63,8 +63,8 @@ LetBindings: TypeAlias = tuple[Binding[BindableValue], ...]
 
 @dataclass(frozen=True, slots=True, eq=False)
 class Break(Step):
-    pass
     """Represent the break_ primitive."""
+    pass
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -97,4 +97,4 @@ class Mutate(Step):
     next_value: Any
 
 
-type Pipeline = list[Step] | tuple[Step]
+type Pipeline = list[Step] | tuple[Step, ...]
